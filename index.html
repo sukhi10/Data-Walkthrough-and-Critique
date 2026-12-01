@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Data Collection Analysis</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Spotify Data Collection Analysis</h1>
+    </header>
+
+    <section class="card">
+        <h2>Platform URL</h2>
+        <p>
+            <a href="https://www.spotify.com/ca-en/signup/" target="_blank" rel="noopener noreferrer">
+                https://www.spotify.com/ca-en/signup/
+            </a>
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Screenshot of Data Collection Interface</h2>
+        <img src="Spotify.png" alt="Blank Spotify sign-up page showing an email field and Google and Apple sign-up options">
+        <p>Screenshot of the public sign-up page; no personal information was entered.</p>
+    </section>
+
+    <section class="card">
+        <h2>Platform Description</h2>
+        <p>
+            Spotify is a music streaming platform that allows users to listen to music,
+            podcasts, and curated playlists. Users enter their information through a sign-up
+            form to create an account and access Spotify's services. The sign-up process helps
+            Spotify personalize recommendations and manage user accounts.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Data Collected</h2>
+
+        <h3>Visible Form Fields</h3>
+        <ul>
+            <li>Email Address</li>
+            <li>Google or Apple sign-up options (alternative account registration methods)</li>
+        </ul>
+        <h3>Possible Additional Registration Data (Not Visible in Screenshot)</h3>
+        <ul>
+            <li>Password, display name, date of birth, and gender may be requested in later steps.</li>
+        </ul>
+
+        <h3>Likely Inferred Data</h3>
+        <ul>
+            <li>IP Address</li>
+            <li>Device Type</li>
+            <li>Browser Information</li>
+            <li>Approximate location inferred from IP address</li>
+            <li>Account Creation Time</li>
+        </ul>
+
+        <h3>Behavioral Data</h3>
+        <ul>
+            <li>Songs Played</li>
+            <li>Playlist Activity</li>
+            <li>Listening Duration</li>
+            <li>Search History</li>
+            <li>Click Activity</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Conceptual Relational Database Structure</h2>
+
+        <p>This is an illustrative database design, not Spotify’s verified internal database structure.</p>
+        <h3>Users Table</h3>
+
+        <table>
+            <tr>
+                <th>Field Name</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>user_id</td>
+                <td>Primary Key</td>
+            </tr>
+            <tr>
+                <td>email</td>
+                <td>User Email</td>
+            </tr>
+            <tr>
+                <td>password_hash</td>
+                <td>Hashed password (if password-based sign-up is used)</td>
+            </tr>
+            <tr>
+                <td>username</td>
+                <td>Display Name</td>
+            </tr>
+            <tr>
+                <td>birth_date</td>
+                <td>Date of Birth</td>
+            </tr>
+            <tr>
+                <td>gender</td>
+                <td>User Gender</td>
+            </tr>
+            <tr>
+                <td>created_at</td>
+                <td>Account Creation Date</td>
+            </tr>
+        </table>
+
+        <h3>Listening_History Table</h3>
+
+        <table>
+            <tr>
+                <th>Field Name</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>history_id</td>
+                <td>Primary Key</td>
+            </tr>
+            <tr>
+                <td>user_id</td>
+                <td>Foreign Key</td>
+            </tr>
+            <tr>
+                <td>song_id</td>
+                <td>Song Identifier</td>
+            </tr>
+            <tr>
+                <td>play_time</td>
+                <td>Time Played</td>
+            </tr>
+            <tr>
+                <td>listening_duration</td>
+                <td>Duration Listened</td>
+            </tr>
+        </table>
+
+        <div class="note">
+            <strong>Relationship:</strong> The user_id field links the Users table with the
+            Listening_History table, allowing listening activity to be connected to specific users. One user can have many listening history records (a one-to-many relationship).
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Ethical Analysis</h2>
+
+        <p>
+            Spotify may collect personal and behavioral data, which raises concerns about user privacy.
+            Many users may not fully understand how extensively their listening habits are tracked
+            and analyzed. Data retention is another concern because listening history and personal
+            information may be stored for long periods. If the data were breached, attackers could
+            gain access to personal information and behavioral profiles, leading to privacy risks
+            and unauthorized account access.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Recommendations</h2>
+
+        <ol>
+            <li>Enable two-factor authentication for all accounts.</li>
+            <li>Reduce retention periods for behavioral data.</li>
+            <li>Provide clearer explanations about data collection and consent.</li>
+        </ol>
+    </section>
+
+</body>
+</html>
